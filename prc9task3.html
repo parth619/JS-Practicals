@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+
+  <form>
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="email"><br><br>
+
+    <label>Message:</label><br>
+    <textarea id="message"></textarea><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const messageInput = document.getElementById("message");
+
+    window.addEventListener("load", function() {
+      if (sessionStorage.getItem("name")) {
+        nameInput.value = sessionStorage.getItem("name");
+      }
+      if (sessionStorage.getItem("email")) {
+        emailInput.value = sessionStorage.getItem("email");
+      }
+      if (sessionStorage.getItem("message")) {
+        messageInput.value = sessionStorage.getItem("message");
+      }
+    });
+
+    nameInput.addEventListener("input", function() {
+      sessionStorage.setItem("name", nameInput.value);
+    });
+
+    emailInput.addEventListener("input", function() {
+      sessionStorage.setItem("email", emailInput.value);
+    });
+
+    messageInput.addEventListener("input", function() {
+      sessionStorage.setItem("message", messageInput.value);
+    });
+  </script>
+</body>
+</html>

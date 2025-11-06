@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+       try 
+{
+   let data = JSON.parse("invalid json");
+} 
+catch (err) 
+{
+    console.log("JSON Parse Error:", err.message);
+}
+
+ </script>
+    <script>
+        try {
+           
+            let data = JSON.parse('{"name":"Parth","age":20}');
+            console.log("Parsed JSON:", data);  
+        }
+        catch (err) {
+            console.log("JSON Parse Error:", err.message);
+        }
+    </script>
+    <script>
+
+        try 
+{
+    let result = 10 / 0;
+    if (!isFinite(result)) throw new Error("Cannot divide by zero!");
+    console.log(result);
+} 
+catch (err) {
+    console.log("Error:", err.message);
+}
+
+
+    </script>
+
+    <script>
+
+        try 
+{
+    let result = 10 / 2; 
+    if (!isFinite(result)) throw new Error("Cannot divide by zero!");
+    console.log(result);
+} 
+catch (err) {
+    console.log("Error:", err.message);
+}
+
+    </script>
+    <script>
+        function checkAge(age) 
+{
+    if (age < 18) throw new Error("You must be 18+");
+    return "Access granted";
+}
+
+try 
+{
+    console.log(checkAge(16));
+} 
+catch (err) 
+{
+    console.log(err.message);
+}
+
+    </script>
+
+    <script>
+
+        function checkAge(age) 
+{
+    if (age < 18) throw new Error("You must be 18+");
+    return "Access granted";
+}
+
+try 
+{
+    console.log(checkAge(20));
+} 
+catch (err) 
+{
+    console.log(err.message);
+}
+
+    </script>
+    <script>
+
+        try {
+    let fileOpen = true;
+    console.log("Opening file...");
+
+    // Simulate an error
+    throw new Error("File read error!");
+
+    console.log("Reading file..."); 
+} 
+
+catch (err) 
+{
+    console.log("Error:", err.message);
+} 
+finally 
+{
+    console.log("Closing file (cleanup)...");
+}
+
+    </script>
+    <script>
+        function reverseNumber(num) {
+    try {
+        const sign = Math.sign(num);
+        const reversed = parseInt(Math.abs(num).toString().split("").reverse().join(""));
+        if (isNaN(reversed)) {
+            throw new Error("Invalid input, not a number!");
+        }
+        return sign * reversed;
+    } 
+    catch (err) {
+        console.log("Error:", err.message);
+        return null;
+    }
+}
+
+console.log(reverseNumber(1234));
+console.log(reverseNumber(-1234));
+console.log(reverseNumber(100));
+console.log(reverseNumber(-100));
+console.log(reverseNumber("abc")); 
+
+
+
+        
+    </script>
+    <script>
+
+        function isPalindrome(str) {
+    try {
+        if (typeof str !== "string") {
+            throw new Error("Input must be a string!");
+        }
+
+        const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const reversed = cleaned.split("").reverse().join("");
+
+        return cleaned === reversed;
+    } 
+    catch (err) {
+        console.log("Error:", err.message);
+        return null;
+    }
+}
+
+console.log(isPalindrome("madam"));     
+console.log(isPalindrome("hello"));     
+console.log(isPalindrome("A man a plan a canal Panama")); 
+console.log(isPalindrome(12345));       
+
+    </script>
+    <SCRIPT>
+        function safeSquareRoot(num) {
+    try {
+        if (typeof num !== "number" || isNaN(num)) {
+            throw new Error("Input must be a valid number!");
+        }
+        if (num < 0) {
+            throw new Error("Cannot calculate square root of a negative number!");
+        }
+
+        return Math.sqrt(num);
+    } 
+    catch (err) {
+        console.log("Error:", err.message);
+        return null;
+    }
+}
+
+console.log(safeSquareRoot(25));    
+console.log(safeSquareRoot(0));     
+console.log(safeSquareRoot(-9));    
+console.log(safeSquareRoot("abc")); 
+
+    </SCRIPT>
+    <script>
+        const isPrime = (num) => {
+    try {
+        if (typeof num !== "number" || isNaN(num)) {
+            throw new Error("Input must be a valid number!");
+        }
+        if (num <= 1) {
+            return false;
+        }
+        for (let i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i === 0) {
+                return false;
+            }
+        }
+        return true;
+    } 
+    catch (err) {
+        console.log("Error:", err.message);
+        return null;
+    }
+};
+
+console.log(isPrime(2));
+console.log(isPrime(17));
+console.log(isPrime(18));
+console.log(isPrime(-5));
+console.log(isPrime("abc"));
+
+    </script>
+    
+    
+</body>
+</html>
+
+

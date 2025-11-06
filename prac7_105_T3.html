@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="taskInput3" placeholder="Enter a task">
+<button onclick="addTask3()">Add Task</button>
+<ul id="taskList3"></ul>
+
+<script>
+function addTask3() {
+  const input = document.getElementById("taskInput3");
+  const taskValue = input.value.trim();
+  if (taskValue !== "") {
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    span.textContent = taskValue + " ";
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.onclick = function() {
+      const newTask = prompt("Edit task:", span.textContent.trim());
+      if (newTask !== null && newTask.trim() !== "") {
+        span.textContent = newTask + " ";
+      }
+    };
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "Delete";
+    delBtn.onclick = function() { li.remove(); };
+    li.appendChild(span);
+    li.appendChild(editBtn);
+    li.appendChild(delBtn);
+    document.getElementById("taskList3").appendChild(li);
+    input.value = "";
+  }
+}
+</script>
+
+    
+</body>
+</html>

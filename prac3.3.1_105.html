@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+let marks = prompt("Enter your marks: ");
+marks = parseInt(marks);
+
+let grade;
+if (marks >= 90) 
+{
+  grade = "A+";
+} else if (marks >= 80) 
+{
+  grade = "A";
+} else if   (marks >= 70)   {
+  grade = "B";
+}else{
+    grade = "fail";
+}
+alert("Your grade is: "+grade);
+    </script>
+
+
+<form onsubmit="submitForm(event)">
+  <input type="email" id="email"     placeholder="Email"><br>
+  <p> Gender</p>
+  <input type="radio" name="g" value="M">Male
+  <input type="radio" name="g"    value="F">Female<br>
+  <p>
+    Hobbies
+  </p>
+  <input type="checkbox"   name="h" value="Read">Reading
+  <input type="checkbox" name="h"   value="Sport">Sports
+  <input type="checkbox"    name="h" value="Music">Music<br>
+  <button>Submit</button>
+</form>
+
+<script>
+   function submitForm(e) {
+    
+    e.preventDefault();
+
+    const emailVal = document.querySelector('#email').value;
+    if (!/^\S+@\S+\.\S+$/.test(emailVal)) return alert("Invalid email");
+
+
+    const gender = document.querySelector('input[name="g"]:checked')?.value || "None";
+    const hobbies = [...document.querySelectorAll('input[name="h"]:checked')]
+
+                    .map(h => h.value).join(", ") || "None";
+
+    alert(`Email: ${emailVal}\nGender: ${gender}\nHobbies: ${hobbies}`);
+  }
+  
+</script>
+
+</body>
+</html>

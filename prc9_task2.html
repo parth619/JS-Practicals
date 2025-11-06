@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Document</title>
+  <style>
+    body {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <p>Parth Parkhi</p>
+  <label for="fontSize">Choose font size:</label>
+  <select id="fontSize">
+    <option value="small">Small</option>
+    <option value="medium">Medium</option>
+    <option value="large">Large</option>
+  </select>
+  <script>
+    var select = document.getElementById("fontSize");
+
+    function changeFontSize(size) {
+      if (size === "small") {
+        document.body.style.fontSize = "12px";
+      } else if (size === "medium") {
+        document.body.style.fontSize = "16px";
+      } else if (size === "large") {
+        document.body.style.fontSize = "20px";
+      }
+    }
+    window.onload = function() {
+      var savedSize = localStorage.getItem("fontSize");
+      if (savedSize) {
+        changeFontSize(savedSize);
+        select.value = savedSize;
+      }
+    }
+
+    select.onchange = function() {
+      var selectedSize = select.value;
+      changeFontSize(selectedSize);
+      localStorage.setItem("fontSize", selectedSize);
+    }
+  </script>
+</body>
+</html>

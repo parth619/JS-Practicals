@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  
+  
+</head>
+<body>
+  
+  <div id="output"></div>
+
+  <script>
+    function formatName(name) {
+      return name.trim().split(/\s+/)
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(" ");
+    }
+
+    function extractEmails(text) {
+      let emailRegex = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi;
+      let emails = text.match(emailRegex) || [];
+      emails = emails.map(e => e.toLowerCase());
+      return {
+        primary: emails[0] || null,
+        alternate: emails.slice(1)
+      };
+    }
+
+    function validatePhone(text) {
+      let phoneRegex = /\+\d{1,3}-[6-9]\d{9}\b/;
+      let match = text.match(phoneRegex);
+      return match ? match[0] : "Invalid phone number";
+    }
+
+    function extractSkills(text) {
+      let skillsLine = text.match(/Skills:(.*)/i);
+      if (!skillsLine) return [];
+      return skillsLine[1].split(/[,;]/)
+        .map(skill => skill.trim())
+        .filter(skill => skill.length > 0);
+    }
+
+    function extractHashtags(text) {
+      let hashRegex = /#[A-Za-z0-9]+/g;
+      return text.match(hashRegex) || [];
+    }
+
+    function extractSalary(text) {
+      let salaryLine = text.match(/Salary[: ]*(.*)/i);
+      if (!salaryLine) return null;
+      let num = salaryLine[1].replace(/[^0-9]/g, "");
+      return num ? parseInt(num, 10) : null;
+    }
+
+    function countWords(text) {
+      return text.trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function countVowels(text) {
+      let vowels = text.match(/[aeiou]/gi);
+      return vowels ? vowels.length : 0;
+    }
+
+    function analyzeApplication(application) {
+      let nameMatch = application.match(/Applicant:\s*(.*)/i);
+      let applicant = nameMatch ? formatName(nameMatch[1]) : null;
+
+      let { primary, alternate } = extractEmails(application);
+
+      let phone = validatePhone(application);
+
+      let skills = extractSkills(application);
+
+      let hashtags = extractHashtags(application);
+
+      let salary = extractSalary(application);
+
+      let wordCount = countWords(application);
+      let vowelCount = countVowels(application);
+
+      let result = {
+        applicant: applicant,
+        primaryEmail: primary,
+        altEmails: alternate,
+        phone: phone,
+        skills: skills,
+        hashtags: hashtags,
+        salary: salary,
+        wordCount: wordCount,
+        vowelCount: vowelCount
+      };
+
+      document.getElementById("output").innerHTML =
+        "<h3>Processed Output</h3><pre>" +
+        JSON.stringify(result, null, 2) +
+        "</pre>";
+    }
+
+    let application = prompt("Paste the raw job application text:");
+    if (application) {
+      analyzeApplication(application);
+    } else {
+      document.getElementById("output").innerHTML = "<p>No input provided.</p>";
+    }
+  </script>
+</body>
+</html>

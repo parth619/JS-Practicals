@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Data JSON Example</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 60%;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    .highlight {
+      background-color: rgb(183, 203, 203);
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Records (Using Fetch and jQuery AJAX)</h2>
+
+  <h3>Data from Fetch() with Delay</h3>
+  <table id="fetchTable"></table>
+
+  <h3>Data from $.getJSON()</h3>
+  <table id="jqueryTable"></table>
+
+  <script src="script.js"></script>
+</body>
+</html>

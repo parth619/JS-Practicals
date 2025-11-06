@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Fair Grader</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f7f9fc;
+      color: #333;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2e3b4e;
+      margin-bottom: 30px;
+    }
+form {
+      background-color: #ffffff;
+    border-radius: 10px;
+      padding: 25px;
+      max-width: 800px;
+      margin: auto;
+
+
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .student-section {
+      border: 1px solid #dce3eb;
+      padding: 20px;
+      margin-bottom: 20px;
+
+      border-radius: 8px;
+      background-color: #f0f4f8;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+
+      font-weight: bold;
+      font-size: 14px;
+      color: #34495e;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+
+       
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      display: block;
+      background-color: #4a90e2;
+      color: white;
+      font-weight: bold;
+      padding: 10px 25px;
+      border: none;
+
+      border-radius: 5px;
+      margin: 20px auto 0;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #3d7cc1;
+    }
+
+    .student-card {
+      background-color: #ffffff;
+      border-left: 6px solid #a0b0c0;
+      padding: 15px 20px;
+      margin: 20px auto;
+
+      max-width: 800px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.4s;
+    }
+
+    .top-scorer {
+      border-left-color: #28a745;
+
+      background-color: #eafbf0;
+    }
+
+    .animated {
+      animation: highlight 1s;
+    }
+
+    @keyframes highlight {
+      0% { background-color: #fff8dc; }
+      100% { background-color: inherit; }
+    }
+  </style>
+</head>
+<body>
+
+  <form id="gradingForm">
+
+    <h2>The Fair Grader</h2>
+    <div id="studentsContainer"></div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="resultsContainer"></div>
+
+  <script>
+
+    var studentsContainer = document.getElementById("studentsContainer");
+    var dropdownOptions = "";
+
+
+    for (var i = 0; i <= 100; i++) {
+      dropdownOptions += "<option value='" + i + "'>" + i + "</option>";
+    }
+
+
+
+    for (var i = 0; i < 3; i++) {
+      studentsContainer.innerHTML +=
+        "<div class='student-section'>" +
+          "<label>Student Name:</label>" +
+          "<input type='text' id='name" + i + "' required>" +
+
+          "<label>Roll Number:</label>" +
+          "<input type='number' id='roll" + i + "' required>" +
+
+          "<label>Maths Marks:</label>" +
+          
+          "<input type='number' id='maths" + i + "' required>" +
+
+
+          "<label>Chemistry Marks:</label>" +
+          "<input type='text' id='chem" + i + "' required>" +
+
+          "<label>Physics Marks:</label>" +
+          
+           "<select id='phys" + i + "'>" + dropdownOptions + "</select>" +
+        "</div>";
+    }
+
+    document.getElementById("gradingForm").onsubmit = function(event) {
+      event.preventDefault();
+      var results = [];
+      var topScore = 0;
+
+      for (var i = 0; i < 3; i++) {
+        var name = document.getElementById("name" + i).value;
+        var roll = document.getElementById("roll" + i).value;
+
+        var maths = parseInt(document.getElementById("maths" + i).value);
+        var chem = parseInt(document.getElementById("chem" + i).value);
+        var phys = parseInt(document.getElementById("phys" + i).value);
+
+        if (isNaN(maths) || isNaN(chem) || isNaN(phys) ||
+            maths < 0 || maths > 100 || chem < 0 || chem > 100 || phys < 0 || phys > 100) {
+          alert("Invalid marks for student " + (i+1));
+          return;
+        }
+
+        var avg = (maths + chem + phys) / 3;
+        var grade = "";
+        if (avg >= 90) grade = "A";
+
+        else if (avg >= 75) grade = "B";
+        else if (avg >= 50) grade = "C";
+        else grade = "F";
+
+        var remark = "";
+        switch(grade) {
+          case "A": remark = "Excellent"; break;
+          case "B": remark = "Good"; break;
+          case "C": remark = "Needs Improvement"; break;
+          default: remark = "Fail";
+        }
+
+        results.push({
+
+          name: name,
+          roll: roll,
+          avg: avg.toFixed(2),
+          grade: grade,
+          remark: remark
+        });
+
+        if (avg > topScore) {
+          topScore = avg;
+        }
+      }
+
+      var resultsContainer = document.getElementById("resultsContainer");
+      resultsContainer.innerHTML = "";
+
+      for (var j = 0; j < results.length; j++) {
+        var div = document.createElement("div");
+        div.className = "student-card animated";
+        
+        if (results[j].avg == topScore.toFixed(2)) {
+          div.className += " top-scorer";
+        }
+
+        div.innerHTML =
+          "<strong>" + results[j].name + "</strong> (Roll No: " + results[j].roll + ")<br>" +
+          "Average Marks: <b>" + results[j].avg + "</b><br>" +
+          "Grade: <b>" + results[j].grade + "</b><br>" +
+          "Remark: <i>" + results[j].remark + "</i>";
+
+        resultsContainer.appendChild(div);
+      }
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <form id="myForm" name="myForm" target="_self" onsubmit="return validateForm()" onreset="resetMessage()">
+  
+        
+        <label>Name:</label><br>
+        <input type="text" id="username" name="username" >
+        <br><br>
+
+        
+        <label>Age:</label><br>
+        <input id="age" name="age" >
+        <br><br>
+
+       
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        
+        <label>Password:</label><br>
+        <input type="password" id="password" name="password" maxlength="15" >
+        <br><br>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+
+    </form>
+
+    <script>
+    
+    let form = document.forms["myForm"];  
+
+   
+    function validateForm() {
+        
+        let username = form.elements["username"].value;
+        if (username.trim() === "") {
+            alert("Please enter your name");
+            return false;
+        }
+        if (username.length < 3) {
+            alert("Name must be at least 3 characters long");
+            return false;
+        }
+
+        
+        let age = form.elements["age"].value;
+        if (age === "") {
+            alert("Please enter your age");
+            return false;
+        }
+        if (isNaN(age)) {
+            alert("Age must be a number");
+            return false;
+        }
+        if (age < 18) {
+            alert("Age should be greater than or equal to 18");
+            return false;
+        }
+        if (age > 60) {
+            alert("Age should not be more than 60");
+            return false;
+        }
+
+        
+        if (!document.querySelector('input[name="gender"]:checked')) {
+            alert("Please select your gender");
+            return false;
+        }
+
+        
+        let password = form.elements["password"].value;
+        if (password === "") {
+            alert("Please enter your password");
+            return false;
+        }
+        let strongPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#$%^&+=]).{8,}$/;
+        if (!password.match(strongPattern)) {
+            alert("Password must contain uppercase, lowercase, number, special char and be at least 8 characters long");
+            return false;
+        }
+
+    
+        alert("Form submitted successfully!");
+        return true;
+    }
+
+    
+    function resetMessage() {
+        alert("Form has been reset!");
+    }
+    </script>
+</body>
+</html>

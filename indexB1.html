@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Inventory Dashboard - Task B1</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="scriptB1.js" defer></script>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      color: #333;
+    }
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    th {
+      background-color: #222;
+      color: white;
+    }
+    .low-stock {
+      background-color: #ffcccc;
+    }
+    select, input {
+      padding: 6px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <div>
+    <label>Filter by Category:</label>
+    <select id="filterCategory">
+      <option value="all">All</option>
+    </select>
+
+    <label>Search by Name:</label>
+    <input type="text" id="searchName" placeholder="Search product...">
+  </div>
+
+  <h3>Data Loaded Using Fetch API</h3>
+  <table id="fetchTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>Data Loaded Using jQuery $.getJSON()</h3>
+  <table id="jqueryTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing Calculator (ES6+)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    form {
+
+      max-width: 300px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    input, button {
+      padding: 8px;
+      font-size: 14px;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Billing Calculator</h2>
+  <form id="billingForm">
+    <input type="text" name="itemName" placeholder="Item Name" required>
+    <input type="number" name="quantity" placeholder="Quantity">
+    <input type="number" name="price" placeholder="Price (₹)" required>
+    <button type="submit">Calculate</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const calculateTotal = (itemName, quantity = 1, price = 0) => {
+      const total = quantity * price;
+      return `You ordered ${quantity} ${itemName}(s) at ₹${price} each. Total: ₹${total}.`;
+      
+    };
+
+    document.getElementById('billingForm').addEventListener('submit', event => {
+
+      event.preventDefault();
+      const { itemName, quantity, price } = event.target;
+      const qty = quantity.value ? parseInt(quantity.value, 10) : undefined;
+      const prc = parseFloat(price.value);
+      document.getElementById('result').textContent =
+        calculateTotal(itemName.value, qty, prc);
+    });
+  </script>
+
+</body>
+</html>
+
+    
+</body>
+</html>

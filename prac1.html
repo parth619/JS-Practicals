@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        let b = "TIME";
+        let c = "TIME";
+        let sc = b == c
+        document.write("b==c?");
+        document.write("<br>");
+
+        document.write(sc);
+
+
+        document.write("<br>");
+        var e = "TIME";
+        var f = "TImE";
+        j = e == f
+        document.write("e==f?");
+        document.write("<br>");
+        document.write(j);
+        document.write("<br>");
+
+
+
+
+        let a = 50876;
+        document.write(a);
+        document.write("<br>");
+        document.write(10);
+        document.write("<br/>");
+        document.write("Hello World!");
+                document.write("<br/>");
+        function getsum(num1, num2){
+            var sum=num1+num2;
+            document.write("The sum of " + num1 + " and " + num2 + " is " + sum);    
+        }
+        let num1=21;
+        let num2=32;
+        getsum(num1,num2); 
+                document.write("<br/>");
+        function getdiff(n1, n2){
+            var sum1=n1-n2;
+            document.write("The diff of " + n1 + " and " + n2 + " is " + sum1);
+        }
+        let n1=61;
+        let n2=32;
+        getdiff(n1,n2); 
+                        document.write("<br/>");
+         function getmul(p1, p2){
+            var m=p1*p2;
+            document.write("The multiplication of " + p1 + " and " + p2 + " is " + m);
+        }
+        let p1=61;
+        let p2=32;
+        getmul(p1,p2); 
+                    document.write("<br/>");
+        function getdiv(g1, g2){
+            var divv=g1/g2;
+            document.write("The division  of " + g1 + " and " + g2 + " is " + divv);
+        }
+        let g1=61;
+        let g2=32;
+        getdiv(g1,g2); 
+
+        let name = prompt(Enter your nam")
+
+        
+    </script>
+
+    <noscript>
+        Sorry javascript is needed to go ahead
+
+
+    </noscript>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="Click">Current Message</p>
+    <button onclick="onclick()">
+Click me
+</button>
+<script>
+    function onclick(){
+        console.log("Button clicked!");
+document.getElementById("Click").innerHTML = "Updated Message!";
+
+    }
+    </script>
+</body>
+
+</html>

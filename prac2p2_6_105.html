@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        const a = parseFloat(prompt("NPC's health: "));
+        const b = parseFloat(prompt("NPC's reputation: "));
+        let c = prompt("NPC's inventory items: ");
+        const d = c.split(',');
+        
+
+        if(a<10 && b>95 && c=='belt'){
+            alert("Bow down to him")
+        }else if(a<5 && b>99 && c == "Viking Sword"){
+                alert("run away from him");
+        } else {
+            alert("NoMercy! Kill him!!!!")
+
+        }
+
+    </script>
+</body>
+</html>

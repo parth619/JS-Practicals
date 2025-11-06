@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Aarav", "marks": 85, "grade": "A" },
+  { "id": 2, "name": "Priya", "marks": 92, "grade": "A+" },
+  { "id": 3, "name": "Rohan", "marks": 78, "grade": "B" },
+  { "id": 4, "name": "Sneha", "marks": 95, "grade": "A+" },
+  { "id": 5, "name": "Vikram", "marks": 67, "grade": "C" }
+]

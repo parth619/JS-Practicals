@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FitZone Gym Admission Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #e5dfdf1f, #81a1a1);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  form {
+    width: 480px;
+    background: #f9feff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-top: 10px;0
+    .
+
+    
+    font-weight: bold;
+  }
+  input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  input.valid, select.valid { border-color: green; }
+  input.invalid, select.invalid { border-color: red; }
+  span.msg { font-size: 13px; color: red; }
+  span.valid-msg { color: green; }
+
+  /* Gender buttons */
+  .gender-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+  }
+  .gender-option {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #f2f2f2;
+    transition: 0.2s;
+  }
+  .gender-option.selected {
+    background: #4CAF50;
+    color: #fff;
+    border-color: #4CAF50;
+  }
+
+  /* Buttons */
+  .btns {
+    text-align: center;
+    margin-top: 15px;
+  }
+  button {
+    padding: 8px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+  }
+  #submitBtn { background: #4CAF50; color: #fff; }
+  #submitBtn:hover { background: #43a047; }
+  button[type=reset] { background: #f44336; color: #fff; }
+  button[type=reset]:hover { background: #d32f2f; }
+
+  #success {
+    color: green;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  /* Terms box styling */
+  .terms-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .terms-box input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #4CAF50;
+    cursor: pointer;
+  }
+  .terms-box label {
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<form id="gymForm" name="gymForm" novalidate>
+  <h2>🏋️‍♂️ FitZone Gym Admission Form</h2>
+
+  <label>Full Name:</label>
+  <input type="text" id="fullName" name="fullName" required>
+  <span class="msg" id="nameMsg"></span>
+
+  <label>Email:</label>
+  <input type="email" id="email" name="email" required>
+  <span class="msg" id="emailMsg"></span>
+
+  <label>Age:</label>
+  <input type="number" id="age" name="age" min="18" max="60" required>
+  <span class="msg" id="ageMsg"></span>
+
+  <label>Gender:</label>
+  <div class="gender-group" id="genderGroup">
+    <div class="gender-option" data-value="Male">Male</div>
+    <div class="gender-option" data-value="Female">Female</div>
+    <div class="gender-option" data-value="Other">Other</div>
+  </div>
+  <span class="msg" id="genderMsg"></span>
+
+  <label>Membership Type:</label>
+  <select id="membership" name="membership">
+    <option value="">--Select--</option>
+    <option>Monthly</option>
+    <option>Quarterly</option>
+    <option>Yearly</option>
+  </select>
+  <span class="msg" id="memberMsg"></span>
+
+  <label>Password:</label>
+  <input type="password" id="password" name="password" required>
+  <span class="msg" id="passMsg"></span>
+
+  <label>Confirm Password:</label>
+  <input type="password" id="confirmPassword" name="confirmPassword" required>
+  <span class="msg" id="cpassMsg"></span>
+
+  <label>Phone:</label>
+  <input type="text" id="phone" name="phone" maxlength="10" required>
+  <span class="msg" id="phoneMsg"></span>
+
+  <label>Date of Birth:</label>
+  <input type="date" id="dob" name="dob" required>
+  <span class="msg" id="dobMsg"></span>
+
+  <label>Profile Photo:</label>
+  <input type="file" id="photo" name="photo" accept=".jpg,.png">
+  <span class="msg" id="photoMsg"></span>
+
+  <div class="terms-box">
+    <input type="checkbox" id="terms" name="terms">
+    <label for="terms">I agree to the Terms and Conditions</label>
+  </div>
+  <span class="msg" id="termsMsg"></span>
+
+  <div class="btns">
+    <button type="submit" id="submitBtn" disabled>Submit</button>
+    <button type="reset">Reset</button>
+  </div>
+  <div id="success"></div>
+</form>
+
+<script>
+const form = document.forms["gymForm"];
+const genderGroup = document.getElementById("genderGroup");
+let genderValue = "";
+
+// Gender selection
+genderGroup.querySelectorAll(".gender-option").forEach(opt=>{
+  opt.onclick = ()=>{
+    genderGroup.querySelectorAll(".gender-option").forEach(o=>o.classList.remove("selected"));
+    opt.classList.add("selected");
+    genderValue = opt.dataset.value;
+    document.getElementById('genderMsg').textContent = "✅ Gender selected";
+    document.getElementById('genderMsg').className = "msg valid-msg";
+    checkAll();
+  };
+});
+
+function showMsg(id,msg,valid=false){
+  const el=document.getElementById(id);
+  el.textContent=msg; el.className=valid?"msg valid-msg":"msg";
+}
+
+// Full Name
+form.fullName.oninput=()=>{
+  const v=form.fullName.value.trim();
+  if(/^[A-Za-z ]{3,}$/.test(v)){
+    form.fullName.className='valid'; showMsg('nameMsg',' Looks good',true);
+  } else {
+    form.fullName.className='invalid'; showMsg('nameMsg',' At least 3 alphabets');
+  }
+  checkAll();
+};
+
+// Email
+form.email.oninput=()=>{
+  const v=form.email.value;
+  if(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v)){
+    form.email.className='valid'; showMsg('emailMsg','Valid email',true);
+  } else {
+    form.email.className='invalid'; showMsg('emailMsg',' Invalid email');
+  }
+  checkAll();
+};
+
+// Age
+form.age.oninput=()=>{
+  const a=form.age.value;
+  if(a>=18 && a<=60){
+    form.age.className='valid'; showMsg('ageMsg',' Valid age',true);
+  } else {
+    form.age.className='invalid'; showMsg('ageMsg',' Age 18–60 only');
+  }
+  checkAll();
+};
+
+// Password
+form.password.oninput=()=>{
+  const p=form.password.value;
+  const strong=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+  if(strong.test(p)){
+    form.password.className='valid'; showMsg('passMsg','Strong password',true);
+  } else {
+    form.password.className='invalid'; showMsg('passMsg',' Weak password');
+  }
+  checkAll();
+};
+
+// Confirm Password
+form.confirmPassword.oninput=()=>{
+  if(form.confirmPassword.value===form.password.value && form.password.value!==''){
+    form.confirmPassword.className='valid'; showMsg('cpassMsg',' Match',true);
+  } else {
+    form.confirmPassword.className='invalid'; showMsg('cpassMsg',' Not matching');
+  }
+  checkAll();
+};
+
+// Phone
+form.phone.oninput=()=>{
+  if(/^\d{10}$/.test(form.phone.value)){
+    form.phone.className='valid'; showMsg('phoneMsg',' Valid',true);
+  } else {
+    form.phone.className='invalid'; showMsg('phoneMsg',' 10 digits only');
+  }
+  checkAll();
+};
+
+// DOB
+form.dob.onchange=()=>{
+  const d=new Date(form.dob.value);
+  if(d<=new Date()){
+    form.dob.className='valid'; showMsg('dobMsg',' Valid date',true);
+  } else {
+    form.dob.className='invalid'; showMsg('dobMsg',' Future date');
+  }
+  checkAll();
+};
+
+// Membership
+form.membership.onchange=()=>{
+  if(form.membership.value!==""){
+    form.membership.className='valid'; showMsg('memberMsg',' Selected',true);
+  } else {
+    form.membership.className='invalid'; showMsg('memberMsg',' Select one');
+  }
+  checkAll();
+};
+
+// Photo
+form.photo.onchange=()=>{
+  const f=form.photo.files[0];
+  if(f){
+    const ok=/image\/(jpeg|png)/.test(f.type);
+    if(!ok){
+      showMsg('photoMsg',' JPG/PNG only'); form.photo.className='invalid';
+    } else if(f.size>1024*1024){
+      showMsg('photoMsg',' ≤1MB'); form.photo.className='invalid';
+    } else {
+      showMsg('photoMsg',' File ok',true); form.photo.className='valid';
+    }
+  }
+  checkAll();
+};
+
+// Terms
+form.terms.onchange=()=>{
+  if(form.terms.checked){ showMsg('termsMsg',' Accepted',true); }
+  else { showMsg('termsMsg',' Must accept'); }
+  checkAll();
+};
+
+// Enable submit if all valid
+function checkAll(){
+  const valids=document.querySelectorAll('.valid').length;
+  const ok=valids>=8 && genderValue && form.terms.checked;
+  document.getElementById('submitBtn').disabled=!ok;
+}
+
+
+form.onsubmit=(e)=>{
+  e.preventDefault();
+  if(document.querySelector('.invalid')){
+    alert("Please correct errors before submitting.");
+    return;
+  }
+
+  const successBox = document.getElementById('success');
+  successBox.textContent = `✅ Form submitted successfully! Welcome to FitZone Gym, ${form.fullName.value}.`;
+
+  // Show success for 3 seconds, then reset form
+  setTimeout(()=>{
+    form.reset(); 
+    genderValue = ""; 
+    document.querySelectorAll('.msg').forEach(m=>m.textContent='');
+    document.querySelectorAll('input,select').forEach(i=>i.className='');
+    document.querySelectorAll('.gender-option').forEach(o=>o.classList.remove('selected'));
+    document.getElementById('submitBtn').disabled=true;
+    successBox.textContent='';
+  }, 3000);
+};
+
+// Reset button
+form.onreset=()=>{
+  document.querySelectorAll('.msg').forEach(m=>m.textContent='');
+  document.getElementById('success').textContent='';
+  document.querySelectorAll('input,select').forEach(i=>i.className='');
+  document.querySelectorAll('.gender-option').forEach(o=>o.classList.remove('selected'));
+  genderValue="";
+  document.getElementById('submitBtn').disabled=true;
+};
+</script>
+</body>
+</html>

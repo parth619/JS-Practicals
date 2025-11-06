@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<script>
+  //Task1
+  document.write("Task 1:","<br>");
+  let mobileRegex = /^[6-9]\d{9}$/;
+  document.write("9876543210 => " + mobileRegex.test("9876543210") + "<br>");
+  document.write("1234567890 => " + mobileRegex.test("1234567890") + "<br>");
+  document.write("9123456789 => " + mobileRegex.test("9123456789") + "<br>");
+  //Task2
+  document.write("Task 2:", "<br>");
+  let dateRegex = /\d{2}\/\d{2}\/\d{4}/g;
+  let text = "Today's date is 12/09/2025 and tomorrow will be 13/09/2025.";
+  document.write("Extracted Dates => " + text.match(dateRegex) + "<br>");
+  //Task3
+  document.write("Task 3:", "<br>");
+  let passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+  document.write("poiuytrewq0987! => " + passwordRegex.test("poiuytrewq0987!") + "<br>");
+  document.write("part => " + passwordRegex.test("part") + "<br>");
+  document.write("Hello@123 => " + passwordRegex.test("Hello@123") + "<br>");
+  //Task5
+  document.write("Task 4:", "<br>");
+  let dupRegex = /\b(\w+)\s+\1\b/g;
+  let text2 = "This is is a test test";
+  document.write("Duplicate Words => " + text2.match(dupRegex) + "<br>");
+  //Task5
+  document.write("Task 5:", "<br>");
+  let tweet = "Learning #JavaScript is #fun and #exciting!";
+  let hashtagRegex = /#[A-Za-z0-9_]+/g;
+  document.write("Extracted Hashtags => " + tweet.match(hashtagRegex) + "<br>");
+</script>
+</body>
+</html>

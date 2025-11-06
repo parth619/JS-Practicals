@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        for (let i = 1; i <= 10; i++) {
+  console.log(i);
+}
+
+const numbers = [3, 6, 8, 11, 14, 19, 22];
+for (let i = 0; i < numbers.length; i++) {
+  if (numbers[i] % 2 === 0) {
+
+console.log(numbers[i]);
+  }
+}
+
+const strings = ["Parth", "Aary", "Rahul", "Satvik", "Rudra"];
+let longest = strings[0];
+
+for (let i = 1; i < strings.length; i++) {
+
+  if (strings[i].length > longest.length) {
+
+
+    longest = strings[i];
+  }
+}
+
+document.write("The longest string is: " +longest);
+
+    </script>
+    
+</body>
+</html>

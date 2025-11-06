@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Information</title>
+  
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body 
+    {
+
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffebee, #ffcdd2); 
+    }
+
+    .card
+     {
+      background-color: #ffffff;
+      padding: 2rem 3rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card h2 
+    {
+      color: #d32f2f;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    .highlight-name 
+    {
+      font-weight: bold;
+      color: #d32f2f;
+    }
+
+    .btn {
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #d32f2f;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+
+      background-color: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Student Information</h2>
+    <p id="welcome-message">Welcome!</p>
+  </div>
+
+  <script>
+    const name = prompt("Enter your name:");
+    
+    
+    if (name) {
+      alert(`Welcome, ${name}!`);
+      document.getElementById("welcome-message").innerHTML = `Hello, <span class="highlight-name">${name}</span>! Welcome to the student portal.`;
+    } else {
+      document.getElementById("welcome-message").innerText = `Welcome to the student portal.`;
+    }
+
+  </script>
+</body>
+</html>

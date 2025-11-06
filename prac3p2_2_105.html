@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       
+
+
+function task1() {
+  let i = 1;
+
+  console.log("Numbers from 1 to 10:");
+      while (i <= 10) {
+    
+    
+        console.log(i);
+    i++;
+  }
+}
+
+
+function task2() {
+
+  let n = Number(prompt("Enter a number:"));
+    let i = 1;
+
+
+  console.log(`Odd numbers from 1 to ${n}:`);
+    while (i <= n) {
+    if (i % 2 !== 0) {
+
+      console.log(i);
+    }
+    i++;
+  }
+}
+
+function task3() {
+
+  let n = Number(prompt("Enter a number to generate Fibonacci up to:"));
+    let a = 0, b = 1;
+   console.log(`Fibonacci numbers up to ${n}:`);
+  while (a <= n) {
+    console.log(a);
+    let next = a + b;
+    a = b;
+    b = next;
+  }
+}
+
+
+task1();
+task2();
+task3();
+
+    </script>
+</body>
+
+</html>
